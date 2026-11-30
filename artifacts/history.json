@@ -1,0 +1,58 @@
+{
+  "config": {
+    "epochs": 6,
+    "batch_size": 256,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "val_fraction": 0.05,
+    "dropout": 0.25,
+    "seed": 42,
+    "num_workers": 0,
+    "device": "auto",
+    "augment": true,
+    "max_seconds": 4800.0,
+    "limit_train": null,
+    "log_every": 40
+  },
+  "device": "cpu",
+  "parameters": 884190,
+  "train_images": 663035,
+  "val_images": 34897,
+  "best_val_acc": 0.85878,
+  "stopped_early": false,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.59921,
+      "train_acc": 0.8016,
+      "val_loss": 0.4074,
+      "val_acc": 0.8548,
+      "lr": 0.00093301,
+      "train_seconds": 629.91,
+      "val_seconds": 10.47,
+      "elapsed_seconds": 640.4
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.45003,
+      "train_acc": 0.8407,
+      "val_loss": 0.38233,
+      "val_acc": 0.85878,
+      "lr": 0.00075,
+      "train_seconds": 710.24,
+      "val_seconds": 12.72,
+      "elapsed_seconds": 1363.4
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.41877,
+      "train_acc": 0.84948,
+      "val_loss": 0.37664,
+      "val_acc": 0.85715,
+      "lr": 0.0005,
+      "train_seconds": 651.04,
+      "val_seconds": 13.0,
+      "elapsed_seconds": 2027.4
+    }
+  ]
+}

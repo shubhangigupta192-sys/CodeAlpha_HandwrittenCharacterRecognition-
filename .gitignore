@@ -1,0 +1,29 @@
+# Virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Streamlit secrets
+.streamlit/secrets.toml
+
+# Temporary files
+*.log
+.DS_Store
+
+# Temporary logs
+*.log
+
+# Smoke-test outputs
+artifacts/metrics_smoke.json
+
+# Debug-only images
+artifacts/preprocess_debug.png
+artifacts/ui_draw_tab.png
+
+# Downloaded EMNIST dataset
+data/EMNIST/raw/
+data/EMNIST/processed/

@@ -1,0 +1,17 @@
+# Tested with Python 3.12.2 on Windows 11 (CPU-only run).
+# Install with:  python -m pip install -r requirements.txt
+torch>=2.2
+torchvision>=0.17
+numpy>=1.26
+opencv-python-headless>=4.9
+scikit-learn>=1.4
+matplotlib>=3.8
+streamlit>=1.32
+Pillow>=10.2
+
+# Notes
+# * opencv-python-headless is used instead of opencv-python: the preprocessing
+#   pipeline only needs image maths, and the headless build avoids GUI deps on
+#   servers. Swap it for `opencv-python` if you want cv2.imshow().
+# * CPU-only PyTorch install (smaller download):
+#     pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu

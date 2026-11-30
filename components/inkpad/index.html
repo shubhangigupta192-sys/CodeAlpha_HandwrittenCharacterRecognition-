@@ -1,0 +1,158 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      html, body {
+        margin: 0;
+        padding: 0;
+        background: transparent;
+        font-family: "Source Sans Pro", -apple-system, Segoe UI, sans-serif;
+      }
+      .wrap { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+      canvas {
+        background: #000;
+        border-radius: 10px;
+        border: 1px solid rgba(128, 128, 128, 0.45);
+        touch-action: none;
+        cursor: crosshair;
+        display: block;
+      }
+      .row { display: flex; gap: 8px; align-items: center; }
+      button {
+        font-size: 14px;
+        padding: 6px 14px;
+        border-radius: 8px;
+        border: 1px solid rgba(128, 128, 128, 0.5);
+        background: transparent;
+        color: inherit;
+        cursor: pointer;
+      }
+      button.primary { background: #ff4b4b; border-color: #ff4b4b; color: #fff; font-weight: 600; }
+      button:disabled { opacity: 0.5; cursor: not-allowed; }
+      #hint { font-size: 12px; opacity: 0.65; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <canvas id="pad" width="280" height="280"></canvas>
+      <div class="row">
+        <button id="clear" type="button">Clear</button>
+        <button id="recognize" class="primary" type="button">Recognize</button>
+        <span id="hint">Draw one character</span>
+      </div>
+    </div>
+    <script>
+      const canvas = document.getElementById("pad");
+      const ctx = canvas.getContext("2d");
+      const hint = document.getElementById("hint");
+      let drawing = false;
+      let dirty = false;
+
+      function resetPad() {
+        ctx.fillStyle = "#000";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.strokeStyle = "#fff";
+        ctx.lineWidth = 18;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+      }
+      resetPad();
+
+      function send(type, data) {
+        window.parent.postMessage(
+          Object.assign({ isStreamlitMessage: true, type: type }, data || {}),
+          "*"
+        );
+      }
+      function setHeight() {
+        const wrap = document.querySelector(".wrap");
+        const height = Math.ceil(wrap ? wrap.getBoundingClientRect().height : 0);
+        if (height > 0) send("streamlit:setFrameHeight", { height: height + 8 });
+      }
+      function sendValue(dataUrl) {
+        send("streamlit:setComponentValue", {
+          value: { dataUrl: dataUrl, nonce: Date.now() },
+          dataType: "json",
+        });
+      }
+
+      function position(event) {
+        const rect = canvas.getBoundingClientRect();
+        return [
+          (event.clientX - rect.left) * (canvas.width / rect.width),
+          (event.clientY - rect.top) * (canvas.height / rect.height),
+        ];
+      }
+
+      canvas.addEventListener("pointerdown", function (event) {
+        event.preventDefault();
+        drawing = true;
+        dirty = true;
+        hint.textContent = "";
+        try {
+          canvas.setPointerCapture(event.pointerId);
+        } catch (err) {
+          /* capture is an optimisation only */
+        }
+        const p = position(event);
+        ctx.beginPath();
+        ctx.moveTo(p[0], p[1]);
+        ctx.lineTo(p[0] + 0.01, p[1] + 0.01);
+        ctx.stroke();
+      });
+
+      canvas.addEventListener("pointermove", function (event) {
+        if (!drawing) return;
+        event.preventDefault();
+        const p = position(event);
+        ctx.lineTo(p[0], p[1]);
+        ctx.stroke();
+      });
+
+      ["pointerup", "pointercancel", "pointerleave"].forEach(function (name) {
+        canvas.addEventListener(name, function () {
+          drawing = false;
+        });
+      });
+
+      document.getElementById("clear").addEventListener("click", function () {
+        resetPad();
+        dirty = false;
+        hint.textContent = "Draw one character";
+        sendValue(null);
+      });
+
+      document.getElementById("recognize").addEventListener("click", function () {
+        if (!dirty) {
+          hint.textContent = "Nothing drawn yet";
+          return;
+        }
+        hint.textContent = "Sent to model…";
+        sendValue(canvas.toDataURL("image/png"));
+      });
+
+      window.addEventListener("message", function (event) {
+        const data = event.data;
+        if (!data || data.type !== "streamlit:render") return;
+        document.body.style.visibility = "visible";
+      });
+
+      send("streamlit:componentReady", { apiVersion: 1 });
+
+      // Measure after layout; the first paint of the iframe can report 0px.
+      if (document.readyState === "complete") {
+        setHeight();
+      } else {
+        window.addEventListener("load", setHeight);
+      }
+      requestAnimationFrame(function () {
+        setHeight();
+        requestAnimationFrame(setHeight);
+      });
+      if (window.ResizeObserver) {
+        new ResizeObserver(setHeight).observe(document.querySelector(".wrap"));
+      }
+    </script>
+  </body>
+</html>

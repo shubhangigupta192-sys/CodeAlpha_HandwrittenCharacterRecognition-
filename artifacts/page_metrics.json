@@ -1,0 +1,67 @@
+{
+  "page": "C:\\Users\\Nikita\\Documents\\Downloads\\hand1\\page_samples\\page1.png",
+  "transcript": "C:\\Users\\Nikita\\Documents\\Downloads\\hand1\\page_samples\\page1.txt",
+  "true_characters": 760,
+  "predicted_characters": 353,
+  "true_words": 128,
+  "predicted_words": 118,
+  "edit_distance": 584,
+  "character_accuracy": 0.2316,
+  "character_error_rate": 0.7684,
+  "word_exact_match": 0.0234,
+  "most_common_wrong_characters": [
+    {
+      "true": "I",
+      "predicted": "?",
+      "count": 11
+    },
+    {
+      "true": "E",
+      "predicted": "?",
+      "count": 10
+    },
+    {
+      "true": "D",
+      "predicted": "?",
+      "count": 8
+    },
+    {
+      "true": "S",
+      "predicted": "?",
+      "count": 5
+    },
+    {
+      "true": "O",
+      "predicted": "0",
+      "count": 5
+    },
+    {
+      "true": "R",
+      "predicted": "?",
+      "count": 4
+    },
+    {
+      "true": "A",
+      "predicted": "?",
+      "count": 4
+    },
+    {
+      "true": "T",
+      "predicted": "?",
+      "count": 4
+    },
+    {
+      "true": "S",
+      "predicted": " ",
+      "count": 4
+    },
+    {
+      "true": "A",
+      "predicted": "Q",
+      "count": 3
+    }
+  ],
+  "predicted_text": "?\n? ATT?\nM?\nL?LL\nO\nLL? ?? DD?8 E\n?QN Q\n?\n?\nN ?T\n? E L EA ?\n?\n? ? WL 0 C? E\nL\n? N?D?QN ?S E\n?\n?\nT?\n0 BE ?1 0 ? 0F\n0\n? AC P1 A B HAD ? E\nA\nB0 E? AT4??CL ? E\n?\nO ?? ?B D? A THB5 THE Q\n?WB? D?S??? B00 4? F4?AT?0NL?\nL\nB?A B ???0 AE?0N WH0 ??T\n?\n6??1 1 E E F\n?\n?B EA5E9 ?P H ?SRC 1 ? L9? 0 L E\n?\nE ? E AS A STATE 0F C0M 1? H ??CAL\nQ L?A1 E1? BRA S ?\n?\n?\n?T\nAT",
+  "true_text": "HUMAN HEALTH AND DISEASE HEALTH (A) GOOD HUMOR HYPOTHESIS OF HEALTH :- * THIS WAS ASSERTED BY EARLY GREEK HIPPOCRATES AND INDIAN AYURVEDA SYSTEM. * ACCORDING TO THEM, HEALTH WAS THE STATE OF MIND WHERE THERE EXIST A BALANCE BETWEEN CERTAIN HUMAN (LIQUIDS). * IT WAS BELIEVED THAT OUR BODY IS MADE UP OF FOUR DIFFERENT HUMANS - BLOOD, YELLOW BILE, BLACK BILE AND PHLEGM. * IT WAS THOUGHT THAT PERSON WITH MORE AMOUNT OF BLACK BILE IN BODY HAD MORE BODY TEMPERATURE WHICH RESULTS IN FEVER. * WILLIAM HARVEY DISAPPROVED THIS THEORY (WHO DISCOVERED BLOOD CIRCULATION). (B) WORLD HEALTH ORGANISATION (WHO) :- HEALTH DOES NOT SIMPLY MEAN 'ABSENCE OF DISEASE' OR 'PHYSICAL FITNESS'. IT COULD BE DEFINED AS A 'STATE OF COMPLETE PHYSICAL, MENTAL AND SOCIAL WELL-BEING'.",
+  "min_confidence": 0.5
+}
